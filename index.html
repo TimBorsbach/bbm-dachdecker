@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBM Dachdeckerbetrieb — Ihr Partner rund ums Flachdach</title>
+<meta name="description" content="BBM Dachdeckerbetrieb – Bekim Mehmeti und Besim Mehmeti GbR. Seit 2006 Ihr Spezialist für Flachdachbau, Flachdachsanierung und Abdichtung in Igersheim.">
+<meta name="theme-color" content="#1a1f1e">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<style>
+:root{
+  --paper:#F5F2EE; --paper2:#FFFFFF; --cool:#EDEAE5;
+  --ink:#1A1F1E; --muted:#6B7472;
+  --line:rgba(26,31,30,.12); --line2:rgba(26,31,30,.07);
+  --accent:#EF7F1A; --accent-hover:#d96d0f; --accent-soft:#FDF0E3;
+  --dark:#1A1F1E; --dark2:#242A28; --footer-bg:#1E3231;
+  --font:'Satoshi',-apple-system,sans-serif; --disp:'Clash Display','Satoshi',sans-serif;
+  --r:8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+::selection{background:var(--accent);color:#fff}
+.wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+@media(max-width:720px){.wrap{padding:0 20px}}
+
+/* ── NAV ── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  transition:background .35s,backdrop-filter .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+#nav.scrolled{
+  background:rgba(26,31,30,.94);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-color:rgba(255,255,255,.07);
+}
+.nav-inner{display:flex;align-items:center;height:70px;gap:28px}
+.nav-logo img{height:40px;width:auto;filter:brightness(0) invert(1)}
+.nav-menu{display:flex;gap:26px;flex:1;justify-content:center}
+.nav-menu a{font-size:.88rem;font-weight:600;letter-spacing:.04em;color:rgba(255,255,255,.8);transition:color .2s}
+.nav-menu a:hover{color:#fff}
+@media(max-width:860px){.nav-menu{display:none}}
+.nav-actions{display:flex;gap:10px;flex-shrink:0}
+.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:9px 18px;border-radius:4px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-btn-ghost{background:transparent;color:rgba(255,255,255,.85);border:1.5px solid rgba(255,255,255,.35)}
+.nav-btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7)}
+.nav-btn-orange{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
+.nav-btn-orange:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+@media(max-width:540px){.nav-btn-ghost{display:none}}
+
+/* ── HERO ── */
+.hero{position:relative;height:100vh;min-height:580px;display:flex;align-items:center;overflow:hidden;background:#111}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(26,31,30,.84) 42%,rgba(26,31,30,.3) 100%)}
+.hero-content{position:relative;z-index:2;color:#fff;padding-top:70px}
+.hero-title{
+  font-family:var(--disp);font-weight:700;
+  font-size:clamp(3.2rem,9vw,7rem);
+  line-height:1.0;letter-spacing:-.02em;color:#fff;margin-bottom:18px;
+}
+.title-word{display:inline-block;margin-right:.2em}
+.cry-letter{position:relative;display:inline-block}
+.cry-single{display:inline-block}
+.cry-double{position:absolute;left:2px;top:0;color:var(--accent);opacity:0;pointer-events:none}
+.hero-title.anim-done .cry-single{animation:cryIn .38s ease both}
+.hero-title.anim-done .cry-double{animation:cryDouble .55s ease both}
+@keyframes cryIn{0%{opacity:0;transform:translateY(55%)}55%{opacity:1}100%{opacity:1;transform:translateY(0)}}
+@keyframes cryDouble{0%{opacity:.65;transform:translateY(0)}55%{opacity:.2;transform:translateY(-35%)}100%{opacity:0;transform:translateY(-70%)}}
+.hero-sub{font-size:clamp(1.25rem,2.8vw,1.9rem);font-weight:600;color:rgba(255,255,255,.82);margin-bottom:36px;letter-spacing:-.01em}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-btn{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:13px 28px;border-radius:4px;transition:all .2s}
+.hero-btn-orange{background:var(--accent);color:#fff;border:2px solid var(--accent)}
+.hero-btn-orange:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.hero-btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.45)}
+.hero-btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* ── SECTIONS ── */
+.sec{padding:100px 0}
+@media(max-width:720px){.sec{padding:68px 0}}
+.h2{font-family:var(--disp);font-weight:700;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.05;letter-spacing:-.025em}
+.lead{font-size:clamp(.98rem,1.4vw,1.14rem);color:var(--muted);line-height:1.7;margin-top:16px}
+.rv{opacity:0;transform:translateY(28px)}
+
+/* ── LEISTUNGEN ── */
+#leistungen{background:var(--paper2);padding-bottom:0}
+.leist-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;padding-bottom:48px;border-bottom:2px solid var(--ink)}
+.leist-head .h2{color:var(--ink)}
+.leist-tel{display:inline-flex;align-items:center;gap:7px;background:var(--accent);color:#fff;font-weight:700;font-size:.83rem;letter-spacing:.05em;text-transform:uppercase;padding:11px 20px;border-radius:4px;transition:background .2s;white-space:nowrap}
+.leist-tel:hover{background:var(--accent-hover)}
+
+.leist-block{display:grid;grid-template-columns:380px 1fr;gap:52px;align-items:center;padding:48px 0;border-bottom:1px solid var(--line)}
+.leist-block:last-child{border-bottom:none}
+@media(max-width:860px){.leist-block{grid-template-columns:260px 1fr;gap:32px}}
+@media(max-width:600px){.leist-block{grid-template-columns:1fr;gap:24px}}
+.leist-block-img{border-radius:10px;overflow:hidden;aspect-ratio:4/3;flex-shrink:0}
+.leist-block-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.leist-block:hover .leist-block-img img{transform:scale(1.05)}
+.leist-block-text{display:flex;flex-direction:column;justify-content:center}
+.leist-cat{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.leist-list-items{list-style:none}
+.leist-list-items li{font-size:1rem;font-weight:500;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line);line-height:1.3}
+.leist-list-items li:last-child{border-bottom:none}
+.leist-block.flip .leist-block-img{order:2}
+.leist-block.flip .leist-block-text{order:1}
+@media(max-width:600px){.leist-block.flip .leist-block-img{order:0}.leist-block.flip .leist-block-text{order:0}}
+
+/* ── VIDEOS ── */
+#videos{background:var(--paper)}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+@media(max-width:900px){.vid-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.vid-grid{grid-template-columns:1fr}}
+.vcard{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:9/16;background:var(--dark);cursor:pointer}
+.vcard video{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.vcard:hover video{opacity:.8}
+.vcard-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);opacity:0;transition:opacity .3s}
+.vcard:hover .vcard-overlay{opacity:1}
+.play-btn{width:52px;height:52px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.play-btn svg{width:20px;height:20px;stroke:#fff;fill:#fff;margin-left:3px}
+.lightbox{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.93);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.open{opacity:1;pointer-events:all}
+.lb-inner{position:relative;width:min(90vw,480px)}
+.lb-inner video{width:100%;border-radius:10px;max-height:85vh;object-fit:contain}
+.lb-close{position:absolute;top:-44px;right:0;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;opacity:.7;line-height:1}
+.lb-close:hover{opacity:1}
+
+/* ── PROJEKTE ── */
+#projekte{background:var(--cool)}
+.proj-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px;margin-top:48px}
+@media(max-width:860px){.proj-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.proj-grid{grid-template-columns:1fr}}
+.pcard{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.pcard:first-child{aspect-ratio:auto;grid-row:span 2}
+@media(max-width:860px){.pcard:first-child{grid-row:span 1;aspect-ratio:4/3}}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.pcard:hover img{transform:scale(1.05)}
+
+/* ── UNTERNEHMEN ── */
+#unternehmen{background:var(--paper2)}
+.unt-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:52px}
+@media(max-width:860px){.unt-grid{grid-template-columns:1fr;gap:36px}}
+.unt-img{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.unt-img img{width:100%;height:100%;object-fit:cover}
+.unt-body{font-size:1.04rem;color:var(--muted);line-height:1.8;margin:20px 0 28px}
+.unt-facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.ufact{background:var(--cool);border-radius:var(--r);padding:20px 18px}
+.ufact .k{font-family:var(--disp);font-size:1.8rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:4px}
+.ufact .l{font-size:.78rem;color:var(--muted)}
+.cert{display:flex;align-items:center;gap:12px;padding:16px 18px;background:var(--accent-soft);border-radius:var(--r);border-left:4px solid var(--accent)}
+.cert svg{flex-shrink:0;width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cert p{font-size:.9rem;font-weight:600;color:#7A3A00;line-height:1.4}
+
+/* ── CTA ── */
+.cta-strip{background:var(--accent);padding:60px 0;text-align:center}
+.cta-strip h2{font-family:var(--disp);font-size:clamp(1.6rem,3.5vw,2.5rem);font-weight:700;color:#fff;letter-spacing:-.02em;margin-bottom:8px}
+.cta-strip p{color:rgba(255,255,255,.8);font-size:1.05rem;margin-bottom:28px}
+.cta-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--accent);font-weight:800;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;padding:14px 30px;border-radius:4px;transition:background .2s}
+.cta-btn:hover{background:rgba(255,255,255,.9)}
+
+/* ── KONTAKT ── */
+#kontakt{background:var(--dark)}
+.kontakt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+@media(max-width:760px){.kontakt-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.kontakt-grid{grid-template-columns:1fr}}
+.kblock{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:30px 26px}
+.kicon{width:44px;height:44px;border-radius:9px;background:rgba(239,127,26,.15);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.kicon svg{width:21px;height:21px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.kblock h3{font-weight:700;font-size:.9rem;color:rgba(255,255,255,.45);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.kblock p,.kblock a{font-size:1rem;color:#fff;line-height:1.8;display:block}
+.kblock a{color:var(--accent);transition:opacity .2s}
+.kblock a:hover{opacity:.75}
+
+/* ── FOOTER ── */
+footer{background:var(--footer-bg);color:rgba(255,255,255,.6);padding:60px 0 0}
+.f-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:44px;padding-bottom:48px}
+@media(max-width:760px){.f-grid{grid-template-columns:1fr;gap:28px}}
+.f-col h4{font-family:var(--disp);font-weight:700;font-size:1rem;color:#fff;margin-bottom:16px}
+.f-col p,.f-col a{font-size:.87rem;line-height:1.9;color:rgba(255,255,255,.55);display:block;transition:color .2s}
+.f-col a:hover{color:var(--accent)}
+.f-bar{border-top:1px solid rgba(255,255,255,.1);padding:18px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.78rem;color:rgba(255,255,255,.38)}
+.f-bar a{color:rgba(255,255,255,.38);margin-left:16px;transition:color .2s}
+.f-bar a:hover{color:rgba(255,255,255,.8)}
+
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:300}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<!-- NAV -->
+<header id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="nav-logo"><img src="img/logo.png" alt="BBM Dachdeckerbetrieb"></a>
+    <nav class="nav-menu">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#videos">Einblicke</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#unternehmen">Unternehmen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+4979313650" class="nav-btn nav-btn-ghost">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.69 12 19.8 19.8 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Anrufen
+      </a>
+      <a href="#kontakt" class="nav-btn nav-btn-orange">Kontakt</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline poster="img/hero.jpg">
+    <source src="img/videos/v3.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content wrap">
+    <h2 class="hero-title" id="heroTitle">
+      <span class="title-word"><span class="cry-letter"><span class="cry-single">B</span><span class="cry-double">B</span></span><span class="cry-letter"><span class="cry-single">B</span><span class="cry-double">B</span></span><span class="cry-letter"><span class="cry-single">M</span><span class="cry-double">M</span></span></span>
+      <span class="title-word"><span class="cry-letter"><span class="cry-single">D</span><span class="cry-double">D</span></span><span class="cry-letter"><span class="cry-single">a</span><span class="cry-double">a</span></span><span class="cry-letter"><span class="cry-single">c</span><span class="cry-double">c</span></span><span class="cry-letter"><span class="cry-single">h</span><span class="cry-double">h</span></span><span class="cry-letter"><span class="cry-single">d</span><span class="cry-double">d</span></span><span class="cry-letter"><span class="cry-single">e</span><span class="cry-double">e</span></span><span class="cry-letter"><span class="cry-single">c</span><span class="cry-double">c</span></span><span class="cry-letter"><span class="cry-single">k</span><span class="cry-double">k</span></span><span class="cry-letter"><span class="cry-single">e</span><span class="cry-double">e</span></span><span class="cry-letter"><span class="cry-single">r</span><span class="cry-double">r</span></span><span class="cry-letter"><span class="cry-single">b</span><span class="cry-double">b</span></span><span class="cry-letter"><span class="cry-single">e</span><span class="cry-double">e</span></span><span class="cry-letter"><span class="cry-single">t</span><span class="cry-double">t</span></span><span class="cry-letter"><span class="cry-single">r</span><span class="cry-double">r</span></span><span class="cry-letter"><span class="cry-single">i</span><span class="cry-double">i</span></span><span class="cry-letter"><span class="cry-single">e</span><span class="cry-double">e</span></span><span class="cry-letter"><span class="cry-single">b</span><span class="cry-double">b</span></span></span>
+    </h2>
+    <p class="hero-sub">Ihr Partner rund ums Flachdach</p>
+    <div class="hero-actions">
+      <a href="tel:+4979313650" class="hero-btn hero-btn-orange">Anrufen</a>
+      <a href="#kontakt" class="hero-btn hero-btn-ghost">Kontakt</a>
+    </div>
+  </div>
+</section>
+
+<!-- LEISTUNGEN -->
+<section class="sec" id="leistungen">
+  <div class="wrap">
+    <div class="leist-head rv">
+      <h2 class="h2">Leistungen</h2>
+      <a href="tel:+4979313650" class="leist-tel">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.69 12 19.8 19.8 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Jetzt anfragen
+      </a>
+    </div>
+
+    <div class="leist-block rv">
+      <div class="leist-block-img"><img src="img/dachdecker1.jpg" alt="Flachdacharbeiten BBM"></div>
+      <div class="leist-block-text">
+        <div class="leist-cat">Flachdach</div>
+        <ul class="leist-list-items">
+          <li>Flachdachbau</li>
+          <li>Flachdachsanierung</li>
+          <li>Flachdachabdichtung</li>
+          <li>Dachreparaturen</li>
+          <li>Dachbegrünung</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="leist-block flip rv">
+      <div class="leist-block-img"><img src="img/projekt2.jpg" alt="Abdichtungsarbeiten BBM"></div>
+      <div class="leist-block-text">
+        <div class="leist-cat">Abdichtung</div>
+        <ul class="leist-list-items">
+          <li>Balkonabdichtung</li>
+          <li>Balkonsanierung</li>
+          <li>Terrassensanierung</li>
+          <li>Kellerabdichtung</li>
+          <li>Grundwasserabdichtung</li>
+          <li>Flüssigkunststoff-Systeme</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="leist-block rv">
+      <div class="leist-block-img"><img src="img/projekt3.jpg" alt="Weitere Leistungen BBM"></div>
+      <div class="leist-block-text">
+        <div class="leist-cat">Weiteres</div>
+        <ul class="leist-list-items">
+          <li>Garagendachsanierung</li>
+          <li>Plattenbeläge</li>
+          <li>Blechnerarbeiten</li>
+          <li>Dachentwässerung</li>
+          <li>Gerüstbau</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="sec" id="videos">
+  <div class="wrap">
+    <h2 class="h2 rv">Einblicke vor Ort</h2>
+    <p class="lead rv">Sehen Sie selbst wie wir arbeiten — auf jedem Dach mit Sorgfalt und Präzision.</p>
+    <div class="vid-grid">
+      <div class="vcard rv" onclick="openLightbox('img/videos/v2.mp4')"><video src="img/videos/v2.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+      <div class="vcard rv" onclick="openLightbox('img/videos/v3.mp4')"><video src="img/videos/v3.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+      <div class="vcard rv" onclick="openLightbox('img/videos/v4.mp4')"><video src="img/videos/v4.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+      <div class="vcard rv" onclick="openLightbox('img/videos/v5.mp4')"><video src="img/videos/v5.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+      <div class="vcard rv" onclick="openLightbox('img/videos/v6.mp4')"><video src="img/videos/v6.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+      <div class="vcard rv" onclick="openLightbox('img/videos/v8.mp4')"><video src="img/videos/v8.mp4" muted playsinline preload="metadata"></video><div class="vcard-overlay"><div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-inner"><button class="lb-close" onclick="closeLightbox()">×</button><video id="lb-video" controls playsinline></video></div>
+</div>
+
+<!-- PROJEKTE -->
+<section class="sec" id="projekte">
+  <div class="wrap">
+    <h2 class="h2 rv">Projekte</h2>
+    <p class="lead rv">Ein Ausschnitt unserer abgeschlossenen Referenzarbeiten.</p>
+    <div class="proj-grid">
+      <div class="pcard rv"><img src="img/projekt1.jpg" alt="BBM Projekt 1"></div>
+      <div class="pcard rv"><img src="img/projekt2.jpg" alt="BBM Projekt 2"></div>
+      <div class="pcard rv"><img src="img/projekt3.jpg" alt="BBM Projekt 3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- UNTERNEHMEN -->
+<section class="sec" id="unternehmen">
+  <div class="wrap">
+    <div class="unt-grid">
+      <div class="rv"><div class="unt-img"><img src="img/dachdecker1.jpg" alt="BBM Dachdeckerbetrieb"></div></div>
+      <div>
+        <h2 class="h2 rv">Unser Firmenprofil</h2>
+        <p class="unt-body rv">Unsere Firma BBM Dachdeckerbetrieb Bekim Mehmeti und Besim Mehmeti GbR führt seit 2006 Dachdeckerarbeiten aus. Wir sind in der Handwerkskammer Heilbronn seit 2006 mit der Betriebsnummer 38834 eingetragen. Dank unseren Fachkräften und technisch kompletter Ausrüstung können wir unsere Aufgaben präzise ausführen. Bei Rückfragen stehen Ihnen die Herren Mehmeti gerne zur Verfügung.</p>
+
+        <div class="cert rv">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <p>Eingetragen in der Handwerkskammer Heilbronn seit 2006 · Betriebsnummer 38834</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <div class="wrap">
+    <h2 class="rv">Bereit für Ihr Projekt?</h2>
+    <p class="rv">Kontaktieren Sie uns für eine kostenlose und unverbindliche Beratung.</p>
+    <a href="tel:+4979313650" class="cta-btn rv">0 79 31 / 36 50 — Jetzt anrufen</a>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<section class="sec" id="kontakt">
+  <div class="wrap">
+    <h2 class="h2 rv" style="color:#fff">Kontakt</h2>
+    <p class="lead rv" style="color:rgba(255,255,255,.55)">Nehmen Sie Kontakt auf — wir stehen gern für ein persönliches Gespräch zur Verfügung.</p>
+    <div class="kontakt-grid">
+      <div class="kblock rv">
+        <div class="kicon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Adresse</h3>
+        <p>Bad Mergentheimer Straße 19<br>97999 Igersheim<br>Deutschland</p>
+      </div>
+      <div class="kblock rv">
+        <div class="kicon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.8 19.8 0 0 1 4.69 12 19.8 19.8 0 0 1 1.61 3.5 2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <h3>Telefon</h3>
+        <a href="tel:+4979313650">0 79 31 / 36 50</a>
+        <p style="color:rgba(255,255,255,.4);font-size:.88rem">Fax: 0 79 31 / 4 73 97</p>
+        <a href="tel:+4917185461470">Mobil: 0171 / 8 54 61 47</a>
+      </div>
+      <div class="kblock rv">
+        <div class="kicon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h3>E-Mail</h3>
+        <a href="mailto:info@bbm-gbr.de">info@bbm-gbr.de</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-col">
+        <h4>BBM Dachdeckerbetrieb</h4>
+        <img src="img/logo.png" alt="BBM" style="height:34px;filter:brightness(0) invert(1);opacity:.7;margin-bottom:14px">
+      </div>
+      <div class="f-col">
+        <h4>Adresse</h4>
+        <p>Bekim Mehmeti und Besim Mehmeti GbR<br>Bad Mergentheimer Straße 19<br>97999 Igersheim<br>Deutschland</p>
+      </div>
+      <div class="f-col">
+        <h4>Kontakt</h4>
+        <a href="tel:+4979313650">Telefon: 0 79 31 / 36 50</a>
+        <p>Fax: 0 79 31 / 4 73 97</p>
+        <a href="tel:+4917185461470">Mobil: 0171 / 8 54 61 47</a>
+        <a href="mailto:info@bbm-gbr.de">Mail: info@bbm-gbr.de</a>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(0,0,0,.25)">
+    <div class="wrap f-bar">
+      <span>©2026 BBM Dachdeckerbetrieb</span>
+      <span>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="#kontakt">Kontakt</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Progress */
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+
+/* Nav scroll → solid */
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>60)},{passive:true});
+
+/* Hero animated title */
+window.addEventListener('load',()=>{
+  const title=document.getElementById('heroTitle');
+  title.querySelectorAll('.cry-letter').forEach((l,i)=>{
+    const delay=`${.25+i*.045}s`;
+    l.querySelector('.cry-single').style.animationDelay=delay;
+    l.querySelector('.cry-double').style.animationDelay=delay;
+  });
+  setTimeout(()=>title.classList.add('anim-done'),80);
+});
+
+/* Lightbox */
+function openLightbox(src){const lb=document.getElementById('lightbox'),v=document.getElementById('lb-video');v.src=src;v.play();lb.classList.add('open')}
+function closeLightbox(e){if(e&&e.target!==document.getElementById('lightbox')&&!e.target.classList.contains('lb-close'))return;const v=document.getElementById('lb-video');v.pause();v.src='';document.getElementById('lightbox').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox({target:document.getElementById('lightbox')})});
+document.querySelectorAll('.vcard').forEach(c=>{const v=c.querySelector('video');c.addEventListener('mouseenter',()=>v.play());c.addEventListener('mouseleave',()=>{v.pause();v.currentTime=0})});
+
+/* GSAP */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!reduce&&typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined'){
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.utils.toArray('.rv').forEach(el=>{gsap.fromTo(el,{y:28,opacity:0},{y:0,opacity:1,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
+}else{document.querySelectorAll('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+</script>
+</body>
+</html>
